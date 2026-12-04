@@ -157,6 +157,9 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     needs: test-linux
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -209,14 +212,17 @@ jobs:
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
 
+      - name: Authenticate to SonarQube Cloud
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2
+        id: sonar-auth
+        with:
+          project-key: xzel23_fx-application
+          export-env: false
+
       - name: 'Sonar Scan'
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}
         run: |
-          if [[ -z "$SONAR_TOKEN" ]]; then
-            echo "::error::Set the SONAR_TOKEN GitHub Actions secret to a SonarCloud token with Execute Analysis permission on xzel23_fx-application."
-            exit 1
-          fi
           gradle --no-daemon --build-cache --no-parallel sonar \
             -Dsonar.projectKey=xzel23_fx-application \
             -Dsonar.organization=xzel23 \
