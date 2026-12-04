@@ -36,7 +36,7 @@ object Meta {
     const val DESCRIPTION = "JavaFX application support library."
     const val INCEPTION_YEAR = "2019"
     const val GROUP = "com.dua3.fx"
-    const val SCM = "https://github.com/xzel23/fx.git"
+    const val SCM = "https://github.com/dua3-oss/fx-application"
     const val LICENSE_NAME = "The Apache Software License, Version 2.0"
     const val LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0.txt"
     const val DEVELOPER_ID = "axh"
