@@ -580,16 +580,9 @@ allprojects {
     }
 
     tasks.withType<DependencyUpdatesTask> {
-        notCompatibleWithConfigurationCache("The gradle-versions-plugin does not support the configuration cache.")
-
         // refuse non-stable versions
         rejectVersionIf {
             !isStable(candidate.version)
         }
     }
-}
-
-// dependencyUpdates fails in parallel mode with Gradle 9+ (https://github.com/ben-manes/gradle-versions-plugin/issues/968)
-if (gradle.startParameter.taskNames.any { it == "dependencyUpdates" || it.endsWith(":dependencyUpdates") }) {
-    gradle.startParameter.isParallelProjectExecutionEnabled = false
 }
